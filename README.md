@@ -9,8 +9,5 @@ training data and the serving image.
 - `assets/ood_frontier.svg`: Figure 1 of the report, copied from
   `outputs/reports/gleipnir_v1_technical_report/assets/` in the main repo.
 
-- `gleipnir_v1_report.pdf`: the technical report as submitted to arXiv
-  (`outputs/reports/gleipnir_v1_technical_report/report.pdf` in the main repo).
-
-Open items: point the Paper button at arXiv and update the BibTeX once the
-arXiv identifier is assigned.
+The Paper and PDF buttons link to the report on arXiv
+([2611.35673](https://arxiv.org/abs/2611.35673)).
