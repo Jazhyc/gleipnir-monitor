@@ -95,10 +95,10 @@
   <p class="note">Use the merged checkpoint to run the monitor and the adapter to fine-tune it further. The model cards give the instruction and a complete example.</p>
 
   <h2>Quickstart</h2>
-  <p>On one NVIDIA B200 or B300, the serving image downloads the checkpoint and serves the optimized stack:</p>
+  <p>On one NVIDIA B200 or H100, the serving image downloads the checkpoint and serves the optimized stack, with prompts of up to a million tokens:</p>
 <pre><code>docker run --gpus all -p 8000:8000 \
   -v "$HOME/gleipnir-models:/models" -e GLEIPNIR_MODEL_CACHE=/models \
-  ghcr.io/jazhyc/gleipnir-serve:1.2 4b    # or 27b
+  ghcr.io/jazhyc/gleipnir-serve:1.3 4b    # or 27b
 
 curl -s localhost:8000/v1/monitor/score -H 'Content-Type: application/json' \
   -d '{"model": "monitor", "prompt": "&lt;rendered prompt ending in Prediction:&gt;"}'</code></pre>
