@@ -44,6 +44,7 @@
   th { color: var(--muted); font-weight: 600; }
   .num { text-align: right; white-space: nowrap; }
   .ours td { font-weight: 600; }
+  @media (max-width: 480px) { .scores th, .scores td { padding: 9px 4px; font-size: 0.88rem; } }
   .scroll { overflow-x: auto; }
   pre {
     background: var(--code); border: 1px solid var(--line); border-radius: 8px;
@@ -82,7 +83,7 @@
   <h2 id="gleipnir-2">New: Gleipnir 2 35B</h2>
   <p>Gleipnir 2 35B scores 0.011 below its teacher, Kimi K3, at about 1/130 of the cost, and costs less than half as much to run as Gleipnir 27B. It learns from the same data with the same objective, on a mixture-of-experts model. It came out after the paper, on 31 December 2026.</p>
   <div class="scroll">
-  <table>
+  <table class="scores">
     <thead><tr><th>Monitor</th><th class="num">Cost per<br>1,000</th><th class="num">pAUROC<br>@20</th><th class="num">Without<br>one task</th></tr></thead>
     <tbody>
       <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">$0.15&ndash;0.18</td><td class="num">0.897</td><td class="num">0.959</td></tr>
