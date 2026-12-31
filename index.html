@@ -112,7 +112,8 @@
   <p class="note" style="margin-top: 14px">These are speed results. Detection quality is measured on trajectories of up to about 30,000 tokens.</p>
 
   <h3>Real-time monitoring of many agents</h3>
-  <p>One H100 running Gleipnir 2 follows 128 agent sessions with a shorter wait than Gleipnir 4B has with 32:</p>
+  <p>In real-time monitoring, the monitor scores an agent while it works. After every step, such as running a command or editing a file, it reads the session so far and returns a new score, so a harmful action can be caught early. One monitor can watch many agents at once: 128 agent sessions means 128 agents working at the same time, each waiting for a score after every step.</p>
+  <p>We test this by replaying the lengths and timings of real Claude Code and Codex sessions recorded by TraceLab. A typical request holds about 140,000 tokens, most of them already cached. One H100 running Gleipnir 2 follows 128 such sessions with a shorter wait than Gleipnir 4B has with 32:</p>
   <div class="scroll">
   <table class="scores">
     <thead><tr><th>Monitor</th><th>Cache beyond<br>the GPU</th><th class="num">Agent<br>sessions</th><th class="num">Mean wait<br>for a score</th></tr></thead>
@@ -124,7 +125,7 @@
     </tbody>
   </table>
   </div>
-  <p class="note">Our replay of agent sessions recorded by TraceLab, averaged over three samples of sessions, on one H100. The SSD cache is new in Gleipnir 2's serving image, so Gleipnir 4B ran without one.</p>
+  <p class="note">Mean time from sending a request to receiving its score on one H100, averaged over three samples of sessions. The SSD cache is new in Gleipnir 2's serving image, so Gleipnir 4B ran without one.</p>
   <p>Three things make the difference:</p>
   <ul>
     <li><strong>A smaller cache.</strong> Gleipnir 2 needs nearly five times less memory per cached token, mostly because it stores the cache in 4 bits instead of 16. More sessions stay cached, so the server rarely has to read one again from the start.</li>
