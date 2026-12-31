@@ -115,19 +115,20 @@
   <p>One H100 running Gleipnir 2 follows 128 agent sessions with a shorter wait than Gleipnir 4B has with 32:</p>
   <div class="scroll">
   <table class="scores">
-    <thead><tr><th>Monitor</th><th class="num">Agent<br>sessions</th><th class="num">Mean wait<br>for a score</th></tr></thead>
+    <thead><tr><th>Monitor</th><th>Cache beyond<br>the GPU</th><th class="num">Agent<br>sessions</th><th class="num">Mean wait<br>for a score</th></tr></thead>
     <tbody>
-      <tr><td>Gleipnir 4B</td><td class="num">32</td><td class="num">6.0 s</td></tr>
-      <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">32</td><td class="num">0.22 s</td></tr>
-      <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">128</td><td class="num">1.7 s</td></tr>
+      <tr><td>Gleipnir 4B</td><td>Host memory</td><td class="num">32</td><td class="num">6.0 s</td></tr>
+      <tr class="ours"><td>Gleipnir 2 35B</td><td>Host memory</td><td class="num">32</td><td class="num">0.22 s</td></tr>
+      <tr class="ours"><td>Gleipnir 2 35B</td><td>Host memory and SSD</td><td class="num">128</td><td class="num">1.7 s</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">Our replay of agent sessions recorded by TraceLab, averaged over three samples of sessions. Each model runs on its own serving image with a cache in host memory; the run with 128 sessions also uses an SSD.</p>
-  <p>Two things make the difference:</p>
+  <p class="note">Our replay of agent sessions recorded by TraceLab, averaged over three samples of sessions, on one H100. The SSD cache is new in Gleipnir 2's serving image, so Gleipnir 4B ran without one.</p>
+  <p>Three things make the difference:</p>
   <ul>
     <li><strong>A smaller cache.</strong> Gleipnir 2 needs nearly five times less memory per cached token, mostly because it stores the cache in 4 bits instead of 16. More sessions stay cached, so the server rarely has to read one again from the start.</li>
     <li><strong>A better scheduler.</strong> Requests with little new text go first, and long prompts pause to let them through. With 128 sessions this cuts the mean wait by 55% compared with our previous scheduler. The longest prompts wait longer in return.</li>
+    <li><strong>An SSD cache.</strong> Sessions that no longer fit in host memory can move to a fast local SSD and be loaded back, instead of being read again from the start. This tier is optional.</li>
   </ul>
 
   <h2 id="models">Models</h2>
