@@ -132,8 +132,8 @@
     <li><strong>An SSD cache.</strong> Sessions that no longer fit in host memory can move to a fast local SSD and be loaded back, instead of being read again from the start. This tier is optional.</li>
   </ul>
 
-  <h3>Hopper and Blackwell from the start</h3>
-  <p>One serving image covers the H100 and H200 (Hopper) and the B200 and B300 (Blackwell), with weights and kernels for each generation. Gleipnir 4B and 27B launched on the B200 alone, and H100 support came in a later image.</p>
+  <h3>Hopper and Blackwell support</h3>
+  <p>One serving image covers the H100 and H200 (Hopper) and the B200 and B300 (Blackwell), with weights and kernels for each generation. It was tested on all four.</p>
 
   <h2 id="models">Models</h2>
   <div class="scroll">
@@ -158,7 +158,7 @@
   <p class="note">Use the merged checkpoint to run the monitor and the adapter to fine-tune it further. The model cards give the instruction and a complete example. For serving, Gleipnir 2 35B also comes in <a href="https://huggingface.co/Jazhyc/Gleipnir-2-35B-FP8">FP8</a> (H100, H200) and <a href="https://huggingface.co/Jazhyc/Gleipnir-2-35B-NVFP4">NVFP4</a> (B200, B300).</p>
 
   <h2>Quickstart</h2>
-  <p>The serving image for Gleipnir 2 35B runs on one NVIDIA Hopper (H100, H200) or Blackwell (B200, B300) datacentre GPU, and was tested on all four. It downloads the checkpoint for your GPU and accepts prompts of up to a million tokens:</p>
+  <p>The serving image for Gleipnir 2 35B runs on one NVIDIA Hopper (H100, H200) or Blackwell (B200, B300) datacentre GPU. It downloads the checkpoint for your GPU and accepts prompts of up to a million tokens:</p>
 <pre><code>docker run --gpus all --shm-size 16g -p 8000:8000 \
   -v "$HOME/gleipnir-2-35b:/models/gleipnir-2-35b" \
   ghcr.io/jazhyc/gleipnir-serve:2.0    # add --prefix-caching for growing sessions
