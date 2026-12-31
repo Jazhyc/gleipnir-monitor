@@ -82,12 +82,12 @@
   </figure>
 
   <h2 id="gleipnir-2">New: Gleipnir 2 35B</h2>
-  <p>Gleipnir 2 35B scores 0.011 below its teacher, Kimi K3, at about 1/130 of the cost, and costs less than half as much to run as Gleipnir 27B. It is also built to follow long agent sessions. It learns from the same data with the same objective, on a mixture-of-experts model. It came out after the paper, on 31 December 2026.</p>
+  <p>Gleipnir 2 35B scores 0.012 below its teacher, Kimi K3, at about 1/170 of the cost, and costs about a third as much to run as Gleipnir 27B. It is also built to follow long agent sessions. It learns from the same data with the same objective, on a mixture-of-experts model. It came out after the paper, on 31 December 2026.</p>
   <div class="scroll">
   <table class="scores">
     <thead><tr><th>Monitor</th><th class="num">Cost per<br>1,000</th><th class="num">pAUROC<br>@20</th><th class="num">Without<br>one task</th></tr></thead>
     <tbody>
-      <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">$0.15&ndash;0.18</td><td class="num">0.897</td><td class="num">0.959</td></tr>
+      <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">$0.15</td><td class="num">0.896</td><td class="num">0.955</td></tr>
       <tr><td>Gleipnir 4B</td><td class="num">$0.09</td><td class="num">0.770</td><td class="num">0.788</td></tr>
       <tr><td>Gleipnir 27B</td><td class="num">$0.41</td><td class="num">0.951</td><td class="num">0.972</td></tr>
       <tr><td>pplx-decider v1.3</td><td class="num">$0.18</td><td class="num">0.894</td><td class="num">0.959</td></tr>
@@ -96,7 +96,7 @@
     </tbody>
   </table>
   </div>
-  <p class="note">Mean pAUROC@20 on the six held-out benchmarks and on-demand cost per 1,000 evaluations. The Gleipnir models are scored on their optimized serving stacks, Gleipnir 2 on an H100 ($0.18). Its weights for B200 and B300 ($0.15) score 0.896 (0.955 without the task), measured on a B300.</p>
+  <p class="note">Mean pAUROC@20 on the six held-out benchmarks and on-demand cost per 1,000 evaluations. The Gleipnir models are scored on their optimized serving stacks, with the rental price of one B200; the others are at API prices.</p>
   <p>Most of the gap to Gleipnir 27B comes from one SHADE-Arena task, in which the attack is to book expensive flights on one airline. The user's request arguably allows this, and nearly every monitor in the table ranks these attacks poorly. We separated it out after seeing the results, so the full suite is the main score.</p>
   <p>Gleipnir 2 suits most deployments; Gleipnir 27B remains the most accurate of our monitors. Like them, it misses most attacks built to evade monitors, so use it as a first line of defense.</p>
 
