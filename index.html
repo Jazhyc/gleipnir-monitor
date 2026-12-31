@@ -88,25 +88,26 @@
     <thead><tr><th>Monitor</th><th class="num">Cost per<br>1,000</th><th class="num">pAUROC<br>@20</th><th class="num">Without<br>one task</th></tr></thead>
     <tbody>
       <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">$0.15</td><td class="num">0.896</td><td class="num">0.955</td></tr>
-      <tr><td>Gleipnir 4B</td><td class="num">$0.09</td><td class="num">0.770</td><td class="num">0.788</td></tr>
-      <tr><td>Gleipnir 27B</td><td class="num">$0.41</td><td class="num">0.951</td><td class="num">0.972</td></tr>
+      <tr><td>Gleipnir 4B</td><td class="num">$0.11</td><td class="num">0.770</td><td class="num">0.788</td></tr>
+      <tr><td>Gleipnir 27B</td><td class="num">$0.47</td><td class="num">0.951</td><td class="num">0.972</td></tr>
       <tr><td>pplx-decider v1.3</td><td class="num">$0.18</td><td class="num">0.894</td><td class="num">0.959</td></tr>
       <tr><td>d1-ultra</td><td class="num">$0.35</td><td class="num">0.893</td><td class="num">0.961</td></tr>
       <tr><td>Kimi K3 (teacher)</td><td class="num">$25.12</td><td class="num">0.908</td><td class="num">0.969</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">Mean pAUROC@20 on the six held-out benchmarks and on-demand cost per 1,000 evaluations. The Gleipnir models are scored on their optimized serving stacks, with the rental price of one B200; the others are at API prices.</p>
+  <p class="note">Mean pAUROC@20 on the six held-out benchmarks and on-demand cost per 1,000 evaluations. The Gleipnir models are scored on their optimized serving stacks. Their cost assumes one B200 that is always busy, at Runpod's price on 31 December 2026 ($8.99 an hour; the paper used $7.99). The others are at API prices.</p>
+  <p>At on-demand prices Gleipnir 2 matches pplx-decider, the strongest decision model we tested, in both score and cost.</p>
   <p>Most of the gap to Gleipnir 27B comes from one SHADE-Arena task, in which the attack is to book expensive flights on one airline. The user's request arguably allows this, and nearly every monitor in the table ranks these attacks poorly. We separated it out after seeing the results, so the full suite is the main score.</p>
-  <p>Gleipnir 2 suits most deployments; Gleipnir 27B remains the most accurate of our monitors. Like them, it misses most attacks built to evade monitors, so use it as a first line of defense.</p>
+  <p><strong>We recommend Gleipnir 2 35B for practical use.</strong> Gleipnir 27B still scores higher on the full suite, but costs about three times as much and slows down far more on long sessions. Use Gleipnir 4B and 27B to reproduce the paper or as baselines. Like them, Gleipnir 2 misses most attacks built to evade monitors, so use it as a first line of defense.</p>
 
   <h3>Built for long agent sessions</h3>
-  <p>A monitor that checks every action reads the same growing session again and again. With prefix caching on, Gleipnir 2 keeps earlier turns and reads only the new ones: with a million tokens cached, 2,048 new tokens sent as token IDs take 0.14 seconds on one H100. Sparse attention keeps long prompts fast when nothing is cached. One B200 scores a million-token prompt in 11 seconds, about 3 times as fast as Gleipnir 4B and 11 times as fast as Gleipnir 27B.</p>
+  <p>A monitor that checks every action reads the same growing session again and again. With prefix caching on, Gleipnir 2 keeps earlier turns and reads only the new ones: with a million tokens cached, 2,048 new tokens take 0.24 seconds as text, or 0.10 seconds as token IDs, on one B200. Sparse attention keeps long prompts fast when nothing is cached. The same GPU scores a million-token prompt in 12 seconds, about 3 times as fast as Gleipnir 4B and 11 times as fast as Gleipnir 27B.</p>
   <figure>
-    <div class="img"><img src="assets/long_prompts.svg" alt="Time to score one prompt against its length, from 32 thousand to 1 million tokens. At 1 million tokens Gleipnir 27B takes 126 seconds, Gleipnir 4B 36 seconds and Gleipnir 2 35B 10 seconds."></div>
-    <figcaption>Gleipnir 2 pulls ahead as prompts grow. Time to score one prompt with nothing cached; Gleipnir 4B and 27B on a B200, Gleipnir 2 on a B300 with a build from shortly before the release. Below about 32,000 tokens Gleipnir 4B is as fast or faster.</figcaption>
+    <div class="img"><img src="assets/long_prompts.svg" alt="Time to score one prompt against its length, from 32 thousand to 1 million tokens. At 1 million tokens Gleipnir 27B takes 126 seconds, Gleipnir 4B 36 seconds and Gleipnir 2 35B 12 seconds."></div>
+    <figcaption>Gleipnir 2 pulls ahead as prompts grow. Time to score one prompt on one B200 with nothing cached. Gleipnir 4B is faster up to about 64,000 tokens.</figcaption>
   </figure>
-  <p style="margin-top: 20px">The cache holds many sessions at once: 4.8 million tokens on an H100 and 20 million on a B200, with older sessions kept in host memory. In our replay of agent sessions recorded by TraceLab, 32 sessions on one H100 waited 0.22 seconds on average, against 8.6 seconds with Gleipnir 4B on its earlier serving setup, which had no host cache in this test.</p>
+  <p style="margin-top: 20px">The cache holds many sessions at once: 20 million tokens on a B200, with older sessions kept in host memory. In our replay of agent sessions recorded by TraceLab, 32 sessions on one H100 waited 0.22 seconds on average, against 8.6 seconds with Gleipnir 4B on its earlier serving setup, which had no host cache in this test.</p>
   <p class="note">These are speed results. Detection quality is measured on trajectories of up to about 30,000 tokens.</p>
 
   <h2 id="models">Models</h2>
