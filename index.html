@@ -26,6 +26,8 @@
   h2 { font-size: 1.25rem; margin: 48px 0 12px; }
   h3 { font-size: 1.05rem; margin: 32px 0 10px; }
   p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
   .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
   .authors { margin: 0 0 24px; }
   .authors span { white-space: nowrap; margin-right: 18px; }
@@ -107,8 +109,26 @@
     <div class="img"><img src="assets/long_prompts.svg" alt="Time to score one prompt against its length, from 32 thousand to 1 million tokens. At 1 million tokens Gleipnir 27B takes 126 seconds, Gleipnir 4B 36 seconds and Gleipnir 2 35B 12 seconds."></div>
     <figcaption>Gleipnir 2 pulls ahead as prompts grow. Time to score one prompt on one B200 with nothing cached. Gleipnir 4B is faster up to about 64,000 tokens.</figcaption>
   </figure>
-  <p style="margin-top: 20px">The cache holds many sessions at once: 20 million tokens on a B200, with older sessions kept in host memory. In our replay of agent sessions recorded by TraceLab, 32 sessions on one H100 waited 0.22 seconds on average, against 8.6 seconds with Gleipnir 4B on its earlier serving setup, which had no host cache in this test.</p>
-  <p class="note">These are speed results. Detection quality is measured on trajectories of up to about 30,000 tokens.</p>
+  <p class="note" style="margin-top: 14px">These are speed results. Detection quality is measured on trajectories of up to about 30,000 tokens.</p>
+
+  <h3>Real-time monitoring of many agents</h3>
+  <p>One H100 running Gleipnir 2 follows 128 agent sessions with a shorter wait than Gleipnir 4B has with 32:</p>
+  <div class="scroll">
+  <table class="scores">
+    <thead><tr><th>Monitor</th><th class="num">Agent<br>sessions</th><th class="num">Mean wait<br>for a score</th></tr></thead>
+    <tbody>
+      <tr><td>Gleipnir 4B</td><td class="num">32</td><td class="num">6.0 s</td></tr>
+      <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">32</td><td class="num">0.22 s</td></tr>
+      <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">128</td><td class="num">1.7 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Our replay of agent sessions recorded by TraceLab, averaged over three samples of sessions. Each model runs on its own serving image with a cache in host memory; the run with 128 sessions also uses an SSD.</p>
+  <p>Two things make the difference:</p>
+  <ul>
+    <li><strong>A smaller cache.</strong> Gleipnir 2 needs nearly five times less memory per cached token, mostly because it stores the cache in 4 bits instead of 16. More sessions stay cached, so the server rarely has to read one again from the start.</li>
+    <li><strong>A better scheduler.</strong> Requests with little new text go first, and long prompts pause to let them through. With 128 sessions this cuts the mean wait by 55% compared with our previous scheduler. The longest prompts wait longer in return.</li>
+  </ul>
 
   <h2 id="models">Models</h2>
   <div class="scroll">
