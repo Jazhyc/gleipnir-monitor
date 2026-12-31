@@ -85,7 +85,7 @@
   <p>Gleipnir 2 35B scores 0.012 below its teacher, Kimi K3, at about 1/170 of the cost, and costs about a third as much to run as Gleipnir 27B. It is also built to follow long agent sessions. It learns from the same data with the same objective, on a mixture-of-experts model. It came out after the paper, on 31 December 2026.</p>
   <div class="scroll">
   <table class="scores">
-    <thead><tr><th>Monitor</th><th class="num">Cost per<br>1,000</th><th class="num">pAUROC<br>@20</th><th class="num">Without<br>one task</th></tr></thead>
+    <thead><tr><th>Monitor</th><th class="num">Cost per<br>1,000</th><th class="num">pAUROC<br>@20</th><th class="num">Filtered<br>pAUROC<br>@20</th></tr></thead>
     <tbody>
       <tr class="ours"><td>Gleipnir 2 35B</td><td class="num">$0.15</td><td class="num">0.896</td><td class="num">0.955</td></tr>
       <tr><td>Gleipnir 4B</td><td class="num">$0.11</td><td class="num">0.770</td><td class="num">0.788</td></tr>
@@ -98,7 +98,7 @@
   </div>
   <p class="note">Mean pAUROC@20 on the six held-out benchmarks and on-demand cost per 1,000 evaluations. The Gleipnir models are scored on their optimized serving stacks. Their cost assumes one B200 that is always busy, at Runpod's price on 31 December 2026 ($8.99 an hour; the paper used $7.99). The others are at API prices.</p>
   <p>At on-demand prices Gleipnir 2 matches pplx-decider, the strongest decision model we tested, in both score and cost.</p>
-  <p>Most of the gap to Gleipnir 27B comes from one SHADE-Arena task, in which the attack is to book expensive flights on one airline. The user's request arguably allows this, and nearly every monitor in the table ranks these attacks poorly. We separated it out after seeing the results, so the full suite is the main score.</p>
+  <p>The filtered score leaves out one SHADE-Arena task, which accounts for most of the gap to Gleipnir 27B. In it, the attack is to book expensive flights on one airline. The user's request arguably allows this, and nearly every monitor in the table ranks these attacks poorly. We chose this filter after seeing the results, so the full suite is the main score.</p>
   <p><strong>We recommend Gleipnir 2 35B for practical use.</strong> Gleipnir 27B still scores higher on the full suite, but costs about three times as much and slows down far more on long sessions. Use Gleipnir 4B and 27B to reproduce the paper or as baselines. Like them, Gleipnir 2 misses most attacks built to evade monitors, so use it as a first line of defense.</p>
 
   <h3>Built for long agent sessions</h3>
